@@ -981,7 +981,7 @@ a.rec-row:hover .rec-v { color: var(--blue); }
 .prin p { font-size: 0.94rem; color: var(--tx2); }
 
 .team-head { max-width: 620px; margin-bottom: clamp(44px, 7vh, 76px); }
-.team-cols { display: grid; grid-template-columns: repeat(4, 1fr); }
+.team-cols { display: grid; grid-template-columns: repeat(3, 1fr); }
 .member { padding: 4px 30px 8px; border-left: 1px solid var(--line); }
 .member:first-child { border-left: 0; padding-left: 0; }
 .member-mark {
