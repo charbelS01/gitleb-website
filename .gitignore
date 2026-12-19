@@ -25,3 +25,8 @@ yarn-error.log*
 # Vercel
 .vercel/
 .vercel
+
+# Work that is built but not public yet. It stays on the owner's machine:
+# never commit it (this repository is public).
+partials/held/
+public/work/held/

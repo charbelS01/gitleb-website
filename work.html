@@ -4,132 +4,318 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Work · GitLeb</title>
-  <meta name="description" content="Selected work by GitLeb: Steven Hakim and True Media. Websites and platforms designed and built end to end.">
-  <meta name="theme-color" content="#05070d">
+<!--@if held-->
+<!--@include held/work-meta-->
+<!--@else-->
+  <meta name="description" content="Selected work by GitLeb: DIFCO Group, PawPortal, Grade Reports, Steven Hakim and True Media. Websites, platforms and products designed and built end to end.">
+<!--@endif-->
   <link rel="canonical" href="https://gitleb.dev/work.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GitLeb · Selected Work">
-  <meta property="og:description" content="Recent projects designed and engineered end to end by GitLeb.">
+  <meta property="og:description" content="Corporate platforms, products of our own and brand sites, designed and engineered end to end by GitLeb.">
   <meta property="og:url" content="https://gitleb.dev/work.html">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <!-- Meta Pixel -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,"script",
-    "https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init", "1017208704103533");
-    fbq("track", "PageView");
-  </script>
-  <!-- End Meta Pixel -->
+<!--@include head-->
 </head>
 <body>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1017208704103533&ev=PageView&noscript=1" alt=""></noscript>
-
-<a href="#main" class="skip-link">Skip to content</a>
-
-<nav class="mobile-overlay" id="js-mobile-nav" aria-label="Mobile navigation">
-  <button class="mobile-close" id="js-mobile-close" aria-label="Close navigation">✕</button>
-  <div class="mobile-links">
-    <a href="/services.html" data-nav="services.html"><span aria-hidden="true">01</span>Services</a>
-    <a href="/work.html"     data-nav="work.html"><span aria-hidden="true">02</span>Work</a>
-    <a href="/process.html"  data-nav="process.html"><span aria-hidden="true">03</span>Process</a>
-    <a href="/about.html"    data-nav="about.html"><span aria-hidden="true">04</span>About</a>
-    <a href="/contact.html"  data-nav="contact.html"><span aria-hidden="true">05</span>Contact</a>
-  </div>
-  <div class="mobile-meta">
-    <a href="mailto:inquiries@gitleb.dev">inquiries@gitleb.dev</a>
-    <a href="tel:+96181499473">+961 81 499 473</a>
-  </div>
-</nav>
-
-<header id="navbar" class="site-head is-solid">
-  <div class="shell head-inner">
-    <a href="/" class="wordmark" aria-label="GitLeb, home">
-      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="7" r="2.5"/><path d="M7 14.5 V11 a4 4 0 0 1 4 -4 H14.5"/></svg></span>
-      <span class="wordmark-text">GitLeb</span>
-    </a>
-    <nav class="head-nav" aria-label="Main navigation">
-      <a href="/services.html" data-nav="services.html">Services</a>
-      <a href="/work.html"     data-nav="work.html">Work</a>
-      <a href="/process.html"  data-nav="process.html">Process</a>
-      <a href="/about.html"    data-nav="about.html">About</a>
-      <a href="/contact.html"  data-nav="contact.html">Contact</a>
-    </nav>
-    <div class="head-right">
-      <a href="/contact.html" class="btn btn-key magnetic">Start a project</a>
-      <button class="nav-toggle" id="js-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="js-mobile-nav"><span></span><span></span></button>
-    </div>
-  </div>
-</header>
+<!--@include header-->
 
 <main id="main">
 
-<section class="page-head band band-ink">
+<section class="phead">
+  <div class="field" aria-hidden="true">
+    <svg class="chart" viewBox="0 0 1000 1000" fill="none" stroke="currentColor" stroke-width="1"><path vector-effect="non-scaling-stroke"/></svg>
+  </div>
   <div class="shell">
-    <p class="crumb reveal"><a href="/">Home</a><span aria-hidden="true"> / </span><span>Work</span></p>
-    <h1 class="page-title reveal d1">Judge us by <em class="grad-word">what runs.</em></h1>
-    <p class="page-stand reveal d2">Recent projects designed and engineered end to end. Every one of them is live, so open them and click around.</p>
+    <h1 class="phead-title display">Judge us by what runs.</h1>
+    <p class="lede phead-lede"><!--@if held-->Six builds, designed and engineered end to end. Three are client sites you can open and click around. One is a client platform that is not public yet. Two are products of our own.<!--@else-->Five builds, designed and engineered end to end. Three are client sites you can open and click around. Two are products of our own.<!--@endif--></p>
+    <nav class="case-index" aria-label="Projects on this page">
+      <a href="#difco">DIFCO Group</a>
+<!--@if held-->
+<!--@include held/index-link-->
+<!--@endif-->
+      <a href="#pawportal">PawPortal</a>
+      <a href="#grade-reports">Grade Reports</a>
+      <a href="#steven-portfolio">Steven Hakim</a>
+      <a href="#truemedia">True Media</a>
+    </nav>
   </div>
 </section>
 
-<section class="cases band band-paper">
-  <div class="shell">
+<div class="cases">
 
-    <article class="case reveal" id="steven-portfolio">
-      <figure class="case-media" data-parallax="0.05">
-        <img src="/work/steven.webp" alt="Steven Hakim portfolio homepage" loading="lazy">
-      </figure>
-      <div class="case-body">
-        <span class="case-no" aria-hidden="true">01</span>
-        <span class="case-tag">Portfolio website</span>
-        <h2 class="case-name">Steven Hakim</h2>
-        <p class="case-cat">Performing artist</p>
-        <p class="case-desc">Cinematic portfolio and booking site for a violinist. Editorial typography, a video-backed hero and a booking flow, tuned for fast loads on heavy media.</p>
-        <div class="case-foot">
-          <span class="case-stack">HTML · CSS · JS</span>
-          <a class="link-arrow" href="https://steven-hakim-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Visit site<span aria-hidden="true"> ↗</span></a>
+  <!-- DIFCO Group -->
+  <article class="case stage--difco" id="difco">
+    <div class="shell">
+      <div class="case-top">
+        <div>
+          <p class="kind">Corporate website and CMS</p>
+          <h2 class="case-name">DIFCO Group</h2>
+          <p class="lede">The corporate platform for a food manufacturing group and its five snack brands: Snips, Poppins, Tsipers, Mak Bar and Bakker's. We designed it, built it and host it.</p>
+          <p class="body">Brands, entities, markets, news and careers are pages the client's team edits in the CMS, with a live preview before anything is published. Forms, search, redirects and SEO fields are part of the build.</p>
+        </div>
+        <div class="case-side">
+          <dl class="facts">
+            <div><dt>Client</dt><dd>DIFCO Group</dd></div>
+            <div><dt>Sector</dt><dd>Food manufacturing</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, Payload CMS</dd></div>
+            <div><dt>Our part</dt><dd>Design, build, CMS and hosting</dd></div>
+          </dl>
+          <div class="stage-actions">
+            <a class="btn btn-ink btn-sm" href="https://www.difcogroup.com/" target="_blank" rel="noopener noreferrer">Visit difcogroup.com</a>
+          </div>
         </div>
       </div>
-    </article>
 
-    <article class="case case-flip reveal" id="truemedia">
-      <figure class="case-media" data-parallax="0.05">
-        <img src="/work/truemedia.webp" alt="True Media agency homepage" loading="lazy">
-      </figure>
-      <div class="case-body">
-        <span class="case-no" aria-hidden="true">02</span>
-        <span class="case-tag">Brand website</span>
-        <h2 class="case-name">True Media</h2>
-        <p class="case-cat">Creative agency</p>
-        <p class="case-desc">Brand site for a Beirut creative and social media agency. Content-first structure, a strong editorial voice and clear conversion paths to strategy calls.</p>
-        <div class="case-foot">
-          <span class="case-stack">HTML · CSS · JS</span>
-          <a class="link-arrow" href="https://truemedia-website.vercel.app/" target="_blank" rel="noopener noreferrer">Visit site<span aria-hidden="true"> ↗</span></a>
+      <div class="gallery">
+        <figure class="g-9">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>difcogroup.com</span></div><img src="/work/difco-home.webp" width="1920" height="1200" alt="DIFCO Group homepage with a full-width video of the production line"></div>
+        </figure>
+        <figure class="g-3 g-phone g-end">
+          <div class="phone"><img src="/work/difco-mobile.webp" width="780" height="1688" alt="DIFCO Group homepage on a phone" loading="lazy"></div>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="g-plate"><img src="/work/difco-brands.webp" width="1920" height="1200" alt="The brands section of the DIFCO Group homepage, with the five brand logos and group figures" loading="lazy"></div>
+          <figcaption>Five brands and the group's figures, all edited in the CMS.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="g-plate"><img src="/work/difco-snips.webp" width="1920" height="1200" alt="The Snips brand page on the DIFCO Group website" loading="lazy"></div>
+          <figcaption>Each brand gets its own page and its own colors.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+<!--@if held-->
+<!--@include held/case-->
+<!--@endif-->
+
+  <!-- PawPortal -->
+  <article class="case stage--paw" id="pawportal">
+    <div class="shell">
+      <div class="case-top">
+        <div>
+          <p class="kind">Product for veterinary clinics</p>
+          <h2 class="case-name">PawPortal</h2>
+          <p class="lede">A clinic system for vets that starts in WhatsApp. The vet sends a voice note like "Rocky tomorrow at 4, vaccine". An AI assistant turns it into a card to confirm, then books it.</p>
+          <p class="body">The same assistant answers questions about the day, the week's vaccines and unpaid visits. Behind the chat sits a portal for the schedule, clients and pets, reminders, billing and stock, in Arabic, English and French.</p>
+        </div>
+        <div class="case-side">
+          <dl class="facts">
+            <div><dt>Built for</dt><dd>Veterinary clinics</dd></div>
+            <div><dt>Languages</dt><dd>Arabic, English, French</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, Supabase, WhatsApp Cloud API</dd></div>
+            <div><dt>Our part</dt><dd>Product design and engineering</dd></div>
+          </dl>
+          <div class="stage-actions">
+            <a class="btn btn-ink btn-sm" href="/contact.html">Ask about PawPortal</a>
+            <p class="case-note">Screens and conversations show demo data.</p>
+          </div>
         </div>
       </div>
-    </article>
 
-  </div>
-</section>
+      <h3 class="h3 gallery-title">The assistant, in WhatsApp</h3>
+      <p class="gallery-intro">It answers the clinic's team, by voice note or text, in Lebanese Arabic, French or English. When two pets share a name it asks which one. A booking is saved only after a tap on Confirm.</p>
+      <div class="gallery gallery--chats">
+        <div class="phones-row">
+          <figure>
+            <div class="phone phone--chat">
+              <div class="chat" role="group" aria-label="Example conversation: asking who is due for a vaccine and who still owes">
+                <div class="chat-head"><i class="chat-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.1" cy="10.1" rx="2" ry="2.6"/><ellipse cx="10.1" cy="6.4" rx="2" ry="2.7"/><ellipse cx="14.5" cy="6.5" rx="2" ry="2.7"/><ellipse cx="18.2" cy="10.4" rx="2" ry="2.6"/><path d="M12.2 11.7c-2.9 0-5.3 2.9-5.3 5.2 0 1.6 1.2 2.4 2.6 2.4 1.1 0 1.6-.5 2.7-.5s1.6.5 2.7.5c1.4 0 2.6-.8 2.6-2.4 0-2.3-2.4-5.2-5.3-5.2Z"/></svg></i><div><b>PawPortal Assistant</b><span class="chat-via"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.003 0C7.165 0 0 7.163 0 16c0 2.823.74 5.572 2.144 7.997L0 32l8.252-2.157A15.957 15.957 0 0 0 16.003 32C24.84 32 32 24.837 32 16 32 7.163 24.84 0 16.003 0zm0 29.273c-2.486 0-4.92-.67-7.05-1.94l-.506-.3-4.9 1.282 1.31-4.778-.33-.493A13.255 13.255 0 0 1 2.728 16C2.728 8.679 8.682 2.727 16.003 2.727c7.32 0 13.27 5.952 13.27 13.273 0 7.32-5.95 13.273-13.27 13.273zm7.32-9.94c-.4-.2-2.367-1.167-2.734-1.3-.367-.134-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.566-.234.267-.467.3-.867.1-.4-.2-1.692-.624-3.222-1.987-1.19-1.061-1.995-2.37-2.228-2.77-.234-.4-.025-.616.176-.815.18-.18.4-.467.6-.7.2-.234.266-.4.4-.667.133-.267.066-.5-.034-.7-.1-.2-.9-2.167-1.233-2.967-.324-.78-.654-.674-.9-.687a16.66 16.66 0 0 0-.766-.014c-.267 0-.7.1-1.066.5-.367.4-1.4 1.367-1.4 3.334 0 1.967 1.433 3.866 1.633 4.133.2.267 2.82 4.307 6.834 6.04.954.412 1.7.658 2.28.842.957.305 1.828.262 2.516.16.768-.115 2.367-.967 2.7-1.9.334-.934.334-1.734.234-1.9-.1-.167-.367-.267-.767-.467z"/></svg>WhatsApp</span></div></div>
+                <div class="chat-body">
+                  <div class="msg out">Who is due for a vaccine this week?</div>
+                  <div class="msg"><p><b>Due this week (3)</b></p><p>Mon 5 Oct: Nala, Elie Khoury, Tricat</p><p>Wed 7 Oct: Mimi, Georges Abi Nader, Rabies</p><p>Thu 8 Oct: Toby, Ziad Haddad, DHPPi</p></div>
+                  <div class="msg msg-fwd"><small>Ready to forward</small>Hello Elie, a quick reminder: Nala is due for Tricat on Mon 5 Oct. Reply to this message to book a time.</div>
+                  <div class="msg out">Who still owes?</div>
+                  <div class="msg"><p><b>Still unpaid: $55 (2)</b></p><p>Max, Karim Saab: $40</p><p>Bella, Sarah Aoun: $15</p></div>
+                </div>
+                <div class="chat-bar" aria-hidden="true"><span>Message</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i></div>
+              </div>
+            </div>
+            <figcaption><b>Ask.</b> Who is due for a vaccine, who still owes. Reminders for owners come back ready to forward.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone phone--chat">
+              <div class="chat" role="group" aria-label="Example conversation: booking an appointment by voice note">
+                <div class="chat-head"><i class="chat-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.1" cy="10.1" rx="2" ry="2.6"/><ellipse cx="10.1" cy="6.4" rx="2" ry="2.7"/><ellipse cx="14.5" cy="6.5" rx="2" ry="2.7"/><ellipse cx="18.2" cy="10.4" rx="2" ry="2.6"/><path d="M12.2 11.7c-2.9 0-5.3 2.9-5.3 5.2 0 1.6 1.2 2.4 2.6 2.4 1.1 0 1.6-.5 2.7-.5s1.6.5 2.7.5c1.4 0 2.6-.8 2.6-2.4 0-2.3-2.4-5.2-5.3-5.2Z"/></svg></i><div><b>PawPortal Assistant</b><span class="chat-via"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.003 0C7.165 0 0 7.163 0 16c0 2.823.74 5.572 2.144 7.997L0 32l8.252-2.157A15.957 15.957 0 0 0 16.003 32C24.84 32 32 24.837 32 16 32 7.163 24.84 0 16.003 0zm0 29.273c-2.486 0-4.92-.67-7.05-1.94l-.506-.3-4.9 1.282 1.31-4.778-.33-.493A13.255 13.255 0 0 1 2.728 16C2.728 8.679 8.682 2.727 16.003 2.727c7.32 0 13.27 5.952 13.27 13.273 0 7.32-5.95 13.273-13.27 13.273zm7.32-9.94c-.4-.2-2.367-1.167-2.734-1.3-.367-.134-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.566-.234.267-.467.3-.867.1-.4-.2-1.692-.624-3.222-1.987-1.19-1.061-1.995-2.37-2.228-2.77-.234-.4-.025-.616.176-.815.18-.18.4-.467.6-.7.2-.234.266-.4.4-.667.133-.267.066-.5-.034-.7-.1-.2-.9-2.167-1.233-2.967-.324-.78-.654-.674-.9-.687a16.66 16.66 0 0 0-.766-.014c-.267 0-.7.1-1.066.5-.367.4-1.4 1.367-1.4 3.334 0 1.967 1.433 3.866 1.633 4.133.2.267 2.82 4.307 6.834 6.04.954.412 1.7.658 2.28.842.957.305 1.828.262 2.516.16.768-.115 2.367-.967 2.7-1.9.334-.934.334-1.734.234-1.9-.1-.167-.367-.267-.767-.467z"/></svg>WhatsApp</span></div></div>
+                <div class="chat-body">
+                  <div class="msg out msg-voice" role="img" aria-label="Voice note, 7 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><time>0:07</time></div>
+                  <div class="msg">Rocky, tomorrow at 4, vaccine</div>
+                  <div class="msg msg-card"><p><b>New appointment</b></p><p>Rocky, dog, Elie Khoury</p><p>Tomorrow, 4:00 PM</p><p>Vaccine, Dr. Rami</p><div class="msg-actions" aria-hidden="true"><span>Confirm</span><span>Edit</span><span>Cancel</span></div></div>
+                  <div class="msg out">Confirm</div>
+                  <div class="msg msg-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Booked</div>
+                  <div class="msg msg-fwd"><small>Ready to forward</small>Hello Elie, Rocky's appointment is booked for tomorrow at 4:00 PM.</div>
+                </div>
+                <div class="chat-bar" aria-hidden="true"><span>Message</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i></div>
+              </div>
+            </div>
+            <figcaption><b>Book.</b> A voice note becomes a card with the pet, the owner and the time.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone phone--chat">
+              <div class="chat" role="group" aria-label="Example conversation: asking for the day and marking a patient as arrived">
+                <div class="chat-head"><i class="chat-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.1" cy="10.1" rx="2" ry="2.6"/><ellipse cx="10.1" cy="6.4" rx="2" ry="2.7"/><ellipse cx="14.5" cy="6.5" rx="2" ry="2.7"/><ellipse cx="18.2" cy="10.4" rx="2" ry="2.6"/><path d="M12.2 11.7c-2.9 0-5.3 2.9-5.3 5.2 0 1.6 1.2 2.4 2.6 2.4 1.1 0 1.6-.5 2.7-.5s1.6.5 2.7.5c1.4 0 2.6-.8 2.6-2.4 0-2.3-2.4-5.2-5.3-5.2Z"/></svg></i><div><b>PawPortal Assistant</b><span class="chat-via"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.003 0C7.165 0 0 7.163 0 16c0 2.823.74 5.572 2.144 7.997L0 32l8.252-2.157A15.957 15.957 0 0 0 16.003 32C24.84 32 32 24.837 32 16 32 7.163 24.84 0 16.003 0zm0 29.273c-2.486 0-4.92-.67-7.05-1.94l-.506-.3-4.9 1.282 1.31-4.778-.33-.493A13.255 13.255 0 0 1 2.728 16C2.728 8.679 8.682 2.727 16.003 2.727c7.32 0 13.27 5.952 13.27 13.273 0 7.32-5.95 13.273-13.27 13.273zm7.32-9.94c-.4-.2-2.367-1.167-2.734-1.3-.367-.134-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.566-.234.267-.467.3-.867.1-.4-.2-1.692-.624-3.222-1.987-1.19-1.061-1.995-2.37-2.228-2.77-.234-.4-.025-.616.176-.815.18-.18.4-.467.6-.7.2-.234.266-.4.4-.667.133-.267.066-.5-.034-.7-.1-.2-.9-2.167-1.233-2.967-.324-.78-.654-.674-.9-.687a16.66 16.66 0 0 0-.766-.014c-.267 0-.7.1-1.066.5-.367.4-1.4 1.367-1.4 3.334 0 1.967 1.433 3.866 1.633 4.133.2.267 2.82 4.307 6.834 6.04.954.412 1.7.658 2.28.842.957.305 1.828.262 2.516.16.768-.115 2.367-.967 2.7-1.9.334-.934.334-1.734.234-1.9-.1-.167-.367-.267-.767-.467z"/></svg>WhatsApp</span></div></div>
+                <div class="chat-body">
+                  <div class="msg out">What do I have today?</div>
+                  <div class="msg"><p><b>Today (4)</b></p><p>9:00 am, Rocky, Elie Khoury, vaccine, with Dr. Rami</p><p>9:30 am, Bella, Sarah Aoun, follow-up, with Dr. Maya</p><p>11:30 am, Charlie, Tony Frem, surgery, with Dr. Tarek</p><p>3:00 pm, Coco, Nour Haddad, grooming, with Dr. Tarek</p></div>
+                  <div class="msg out">Rocky arrived</div>
+                  <div class="msg"><p>Rocky (dog, Elie Khoury), 9:00 am appointment: arrived.</p><p class="dim">If that is wrong, send "undo".</p></div>
+                </div>
+                <div class="chat-bar" aria-hidden="true"><span>Message</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i></div>
+              </div>
+            </div>
+            <figcaption><b>Run the day.</b> The agenda on request, an arrival in two words, and "undo" when it was the wrong pet.</figcaption>
+          </figure>
+        </div>
+      </div>
 
-<section class="cta band band-ink" aria-labelledby="cta-heading">
+      <h3 class="h3 gallery-title">The portal, on a desktop</h3>
+      <p class="gallery-intro">What the assistant books shows up here without a reload, for the vets and the front desk.</p>
+      <div class="gallery">
+        <figure class="g-12">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Calendar</span></div><img src="/work/paw-week.webp" width="1920" height="1333" alt="PawPortal calendar on a desktop, week view, with a surgery appointment open and its actions" loading="lazy"></div>
+          <figcaption>The week, one color per appointment type. A card opens with its actions: mark arrived, move, record the visit.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Day</span></div><img src="/work/paw-day.webp" width="1920" height="1333" alt="PawPortal day view with one column per vet and a slot being booked" loading="lazy"></div>
+          <figcaption>The day, one column per vet. Click a free slot to book it.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Clients</span></div><img src="/work/paw-clients.webp" width="1920" height="1333" alt="PawPortal client table with pets, last visit, balance and reminder status" loading="lazy"></div>
+          <figcaption>Clients with their pets, last visit, balance and reminders.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Patient record</span></div><img src="/work/paw-pet.webp" width="1920" height="1333" alt="A pet record in PawPortal with caution labels, vaccines and lab reports" loading="lazy"></div>
+          <figcaption>A pet's record: cautions, vaccines and lab reports with their pages.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Clinic portal, Arabic</span></div><img src="/work/paw-desktop-ar.webp" width="1440" height="900" alt="The PawPortal overview in Arabic, laid out right to left" loading="lazy"></div>
+          <figcaption>The same portal in Arabic, laid out right to left.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- Grade Reports -->
+  <article class="case stage--grade" id="grade-reports">
+    <div class="shell">
+      <div class="case-top">
+        <div>
+          <p class="kind">School platform</p>
+          <h2 class="case-name">Grade Reports</h2>
+          <p class="lede">Grade entry, official report cards, archive and printing for schools in Lebanon. A teacher types each grade once. The platform works out the averages and produces the bulletin.</p>
+          <p class="body">Every school works in its own protected space, with two-step sign-in for staff. Grade entry keeps working when the connection drops and syncs when it returns. Report cards print in French, English and Arabic, and the data is backed up every night.</p>
+        </div>
+        <div class="case-side">
+          <dl class="facts">
+            <div><dt>Built for</dt><dd>Schools in Lebanon</dd></div>
+            <div><dt>Languages</dt><dd>French, English, Arabic</dd></div>
+            <div><dt>Built with</dt><dd>React, TypeScript, Supabase</dd></div>
+            <div><dt>Our part</dt><dd>Product design, engineering and operations</dd></div>
+          </dl>
+          <div class="stage-actions">
+            <a class="btn btn-ink btn-sm" href="/contact.html">Ask for a demo</a>
+            <p class="case-note">Screens show a demo school.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard</span></div><img src="/work/grade-dashboard.webp" width="800" height="600" alt="Grade Reports dashboard with setup steps and the share of grades entered per class" loading="lazy"></div>
+          <figcaption>The dashboard shows how much of each class is entered.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Grade entry</span></div><img src="/work/grade-entry.webp" width="800" height="600" alt="Grade entry sheet flagging a grade that is outside the scale" loading="lazy"></div>
+          <figcaption>A grade outside the scale is caught as it is typed.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Report cards</span></div><img src="/work/grade-generate.webp" width="800" height="600" alt="Report card generation screen listing classes and warning about missing grades" loading="lazy"></div>
+          <figcaption>Report cards are generated per class, with missing grades called out first.</figcaption>
+        </figure>
+        <figure class="g-6 g-keep6">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Print preview</span></div><img src="/work/grade-report.webp" width="800" height="600" alt="Print preview of a report card with subjects in French and Arabic" loading="lazy"></div>
+          <figcaption>The printed bulletin, with French and Arabic on one sheet.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- Steven Hakim -->
+  <article class="case stage--steven" id="steven-portfolio">
+    <div class="shell">
+      <div class="case-top">
+        <div>
+          <p class="kind">Portfolio website</p>
+          <h2 class="case-name">Steven Hakim</h2>
+          <p class="lede">Cinematic portfolio and booking site for a violinist. Editorial typography, a video-backed hero and a booking flow, tuned for fast loads on heavy media.</p>
+        </div>
+        <div class="case-side">
+          <dl class="facts">
+            <div><dt>Client</dt><dd>Performing artist</dd></div>
+            <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Our part</dt><dd>Design and build</dd></div>
+          </dl>
+          <div class="stage-actions">
+            <a class="btn btn-light btn-sm" href="https://steven-hakim-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the site</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="g-9">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Steven Hakim</span></div><img src="/work/steven.webp" width="1920" height="1200" alt="Steven Hakim portfolio homepage" loading="lazy"></div>
+        </figure>
+        <figure class="g-3 g-phone g-end">
+          <div class="phone"><img src="/work/steven-mobile.webp" width="780" height="1688" alt="Steven Hakim portfolio on a phone" loading="lazy"></div>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- True Media -->
+  <article class="case stage--true" id="truemedia">
+    <div class="shell">
+      <div class="case-top">
+        <div>
+          <p class="kind">Brand website</p>
+          <h2 class="case-name">True Media</h2>
+          <p class="lede">Brand site for a Beirut creative and social media agency. Content-first structure, a strong editorial voice and clear conversion paths to strategy calls.</p>
+        </div>
+        <div class="case-side">
+          <dl class="facts">
+            <div><dt>Client</dt><dd>Creative agency, Beirut</dd></div>
+            <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Our part</dt><dd>Design and build</dd></div>
+          </dl>
+          <div class="stage-actions">
+            <a class="btn btn-light btn-sm" href="https://truemedia-website.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the site</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="g-3 g-phone g-end">
+          <div class="phone"><img src="/work/truemedia-mobile.webp" width="780" height="1688" alt="True Media website on a phone" loading="lazy"></div>
+        </figure>
+        <figure class="g-9">
+          <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>True Media</span></div><img src="/work/truemedia.webp" width="1920" height="1200" alt="True Media agency homepage" loading="lazy"></div>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<section class="cta" aria-labelledby="cta-heading">
+  <div class="field" aria-hidden="true"></div>
   <div class="shell">
-    <h2 class="cta-title reveal" id="cta-heading">Yours could be<br><em class="grad-word">next on this page.</em></h2>
-    <div class="cta-row reveal d1">
-      <p class="cta-line">Share your goals and constraints. Within 24 hours you get an honest plan and a timeline.</p>
+    <h2 class="cta-title display" id="cta-heading">Yours could be next on this page.</h2>
+    <div>
+      <p class="lede">Share your goals and constraints. Within 24 hours you get an honest plan and a timeline.</p>
       <div class="cta-actions">
-        <a href="/contact.html" class="btn btn-solid magnetic">Start a project</a>
-        <a href="/process.html" class="link-arrow">How we work<span aria-hidden="true"> ↗</span></a>
+        <a href="/contact.html" class="btn btn-ink">Start a project</a>
+        <a href="/process.html" class="tlink">How we work</a>
       </div>
     </div>
   </div>
@@ -137,56 +323,6 @@
 
 </main>
 
-<footer class="site-foot">
-  <div class="shell">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a href="/" class="wordmark" aria-label="GitLeb, home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="7" r="2.5"/><path d="M7 14.5 V11 a4 4 0 0 1 4 -4 H14.5"/></svg></span><span class="wordmark-text">GitLeb</span></a>
-        <p>Digital transformation, data and software. Strategy set with executives, systems kept in production.</p>
-      </div>
-      <nav class="foot-cols" aria-label="Footer navigation">
-        <div class="fcol">
-          <h4>Services</h4>
-          <ul role="list">
-            <li><a href="/services.html#transformation">Digital Transformation</a></li>
-            <li><a href="/services.html#bi">BI & Analytics</a></li>
-            <li><a href="/services.html#mdm">Master Data Management</a></li>
-            <li><a href="/services.html#integration">Systems Integration</a></li>
-            <li><a href="/services.html#fintech">Financial Systems</a></li>
-            <li><a href="/services.html#governance">Data Governance</a></li>
-            <li><a href="/services.html#ai">AI Strategy</a></li>
-            <li><a href="/services.html#custom-software">Software & Web</a></li>
-          </ul>
-        </div>
-        <div class="fcol">
-          <h4>Company</h4>
-          <ul role="list">
-            <li><a href="/about.html">About</a></li>
-            <li><a href="/work.html">Work</a></li>
-            <li><a href="/process.html">Process</a></li>
-            <li><a href="/contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="fcol">
-          <h4>Contact</h4>
-          <ul role="list">
-            <li><a href="mailto:inquiries@gitleb.dev">inquiries@gitleb.dev</a></li>
-            <li><a href="tel:+96181499473">+961 81 499 473</a></li>
-            <li><span class="foot-muted">Jbeil, Lebanon</span></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <div class="foot-base">
-      <p>© 2026 GitLeb. All rights reserved.</p>
-      <div class="foot-social" aria-label="Social media">
-        <a href="https://instagram.com/gitlebanon" target="_blank" rel="noopener noreferrer" class="soc-btn" aria-label="GitLeb on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<a class="whatsapp-fab" id="js-whatsapp" href="https://wa.me/96181499473?text=Hi%20GitLeb%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with GitLeb on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.003 0C7.165 0 0 7.163 0 16c0 2.823.74 5.572 2.144 7.997L0 32l8.252-2.157A15.957 15.957 0 0 0 16.003 32C24.84 32 32 24.837 32 16 32 7.163 24.84 0 16.003 0zm0 29.273c-2.486 0-4.92-.67-7.05-1.94l-.506-.3-4.9 1.282 1.31-4.778-.33-.493A13.255 13.255 0 0 1 2.728 16C2.728 8.679 8.682 2.727 16.003 2.727c7.32 0 13.27 5.952 13.27 13.273 0 7.32-5.95 13.273-13.27 13.273zm7.32-9.94c-.4-.2-2.367-1.167-2.734-1.3-.367-.134-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.566-.234.267-.467.3-.867.1-.4-.2-1.692-.624-3.222-1.987-1.19-1.061-1.995-2.37-2.228-2.77-.234-.4-.025-.616.176-.815.18-.18.4-.467.6-.7.2-.234.266-.4.4-.667.133-.267.066-.5-.034-.7-.1-.2-.9-2.167-1.233-2.967-.324-.78-.654-.674-.9-.687a16.66 16.66 0 0 0-.766-.014c-.267 0-.7.1-1.066.5-.367.4-1.4 1.367-1.4 3.334 0 1.967 1.433 3.866 1.633 4.133.2.267 2.82 4.307 6.834 6.04.954.412 1.7.658 2.28.842.957.305 1.828.262 2.516.16.768-.115 2.367-.967 2.7-1.9.334-.934.334-1.734.234-1.9-.1-.167-.367-.267-.767-.467z"/></svg></a>
-<script type="module" src="/main.js"></script>
+<!--@include footer-->
 </body>
 </html>
