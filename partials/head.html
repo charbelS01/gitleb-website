@@ -1,4 +1,15 @@
   <meta name="theme-color" content="#F1F4F9">
+  <!-- White or black version: settled before the first paint, so the black one
+       never flashes white. First-time visitors get white. The switch is in main.js. -->
+  <script>
+    (function (d) {
+      var t = 'light';
+      try { if (localStorage.getItem('gitleb-theme') === 'dark') t = 'dark'; } catch (e) {}
+      d.setAttribute('data-theme', t);
+      d.style.colorScheme = t;   // the empty page before the stylesheet arrives
+      if (t === 'dark') document.querySelector('meta[name="theme-color"]').content = '#07090E';
+    })(document.documentElement);
+  </script>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
 
   <!-- Fonts -->

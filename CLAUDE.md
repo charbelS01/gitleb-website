@@ -36,7 +36,7 @@ npm run preview    # Preview the production build → http://localhost:4173
 - **Pure HTML/CSS/JS** — no framework
 - **Vite** — dev server and bundler, multi-page (rollupOptions.input). `vite.config.js` also holds a small **HTML partials plugin**: `<!--@include name-->` in a page is replaced with `partials/name.html` in dev and in the build. The same plugin handles **on/off switches**: `<!--@if name--> shown <!--@else--> wording meanwhile <!--@endif-->` is resolved from the `SHOW` object at the top of `vite.config.js` (the else part is optional; an unknown name fails the build). Switches are settled before includes, so an include inside a switched-off block is never read. A switched-off part's `public/work/<name>/` folder is removed from `dist`
 - **Google Fonts** — Mona Sans (variable width + weight, everything sans) + Newsreader (serif, standfirsts and the statement)
-- **Deployment** — `vercel.json` configured (cleanUrls enabled). `main` is the production site (www.gitleb.dev)
+- **Deployment** — GitLeb's own server, with `npm run publish:preview` then `npm run publish:live` (see "Publishing"). `vercel.json` stays for the old Vercel project, which is the fallback
 
 ## File Structure
 ```
@@ -47,19 +47,21 @@ partials/held/     # NOT in the repo (git-ignored): the held project's stage, ca
 about.html         # Story, principles, founders, why-GitLeb grid
 process.html       # 4 steps (numbered commit graph) + FAQ (<details>)
 contact.html       # Contact form (service + budget selects) + record aside
-partials/head.html     # theme-color, favicon, fonts, stylesheet link, Meta Pixel snippet
-partials/header.html   # pixel noscript, skip link, floating glass nav bar, mobile menu
+404.html           # Served with a real 404 status for any unknown address
+partials/head.html     # theme-color, black/white snippet, favicon, fonts, stylesheet link, Meta Pixel snippet
+partials/header.html   # pixel noscript, skip link, floating glass nav bar with the black/white switch, mobile menu
 partials/footer.html   # footer, WhatsApp button, main.js script tag
 styles.css         # ALL site styles — shared across pages
-main.js            # Shared JS — core behaviors, hero, liquid glass
+main.js            # Shared JS — core behaviors, black/white switch, hero, liquid glass
+scripts/publish.sh # Preview, go live, roll back (see "Publishing")
 public/work/       # Portfolio screenshots (webp)
 public/sitemap.xml # Clean URLs (/, /services, /work, /about, /process, /contact)
 public/robots.txt  # Allow all + sitemap pointer
-vite.config.js     # Multi-page entry config + partials plugin
+vite.config.js     # Multi-page entry config + partials plugin + content security policy
 vercel.json        # Hosting config — cleanUrls: true
 ```
 
-**Important:** Do NOT add a `<style>` block or inline scripts back into individual pages — always edit the shared `styles.css` / `main.js`. (Exception: the Meta Pixel bootstrap snippet lives in `partials/head.html` by necessity.) Header, footer and head tags are edited once, in `partials/`. Each page keeps its own `<title>`, description, canonical and Open Graph tags above the `<!--@include head-->` line.
+**Important:** Do NOT add a `<style>` block or inline scripts back into individual pages — always edit the shared `styles.css` / `main.js`. (Exceptions: the Meta Pixel bootstrap and the few lines that settle white or black before the first paint live in `partials/head.html` by necessity.) Header, footer and head tags are edited once, in `partials/`. Each page keeps its own `<title>`, description, canonical and Open Graph tags above the `<!--@include head-->` line.
 
 ## Design System (V5 — "Harbour Glass", December 2026 redesign)
 
@@ -74,6 +76,13 @@ Aesthetic: a light, calm, expensive-looking site. Cool pearl canvas, harbour-blu
 --sun:   #FFC78A   /* one warm tone, used ONLY inside background light fields */
 ```
 The logo colours appear as soft light fields behind content, the nav mark, the founders' branch and the process line. They are not used for text or buttons. Each project sheet carries its own tint (`.stage--difco`, `--emerald` (the held project), `--paw`, `--grade`, `--steven`, `--true`), which is the project's colour, not GitLeb's. WhatsApp green #25d366 is the only other outside colour.
+
+### White and black version (December 2026, owner request)
+- **White is the default and what every first-time visitor gets**, whatever their system prefers. The switch in the header (`#js-theme`) turns the black version on; the choice is kept on the device (`localStorage`, `gitleb-theme`).
+- It works through tokens only: `:root` holds the white values and `[data-theme="dark"]`, right after it in `styles.css`, holds the black ones. `partials/head.html` sets `data-theme` on `<html>` before the first paint, `main.js` changes it.
+- **Never write a colour straight into a rule that sits on the page canvas or a card.** Use a token, and give it a value in both blocks: `--card` (cards), `--ink` with `--on-ink` (a solid control and its text), `--fill` / `--pill` / `--pill-2` (chips, active states), `--ring` / `--line` (hairlines), `--slate-2` (secondary text on a tinted ground), `--input`, `--bad` (forms), `--glass-*` (glass), `--frame-*` and `--chat-*` (devices and chat threads). Fixed colours are fine only on sheets that are dark in both versions (`.sheet`, the footer, `.on-dark`, the Steven and True Media sheets). `--navy` never flips: it is the text on white buttons.
+- Light project sheets (`--difco`, `--grade`, `--paw`) have a second, dark tint under `[data-theme="dark"]`. A new light sheet needs one too.
+- Text contrast meets WCAG AA in both versions, the header over any content included. Check both when you change a colour.
 
 ### Type
 ```css
@@ -117,6 +126,7 @@ One orchestrated moment: the hero load (headline rises, the mark settles, a grad
 ## Key JS Behaviors (in main.js)
 - **body.js / body.js-motion** — added on JS boot; the hero entrance only runs under `js-motion`, so a no-JS visit renders the finished page
 - **Active nav** — `data-nav="<page>.html"` marks the current page link
+- **Black / white switch** — changes `data-theme`, stores it, updates `theme-color`, and follows other open tabs and the back button. A soft cross-fade where the browser has view transitions
 - **Mobile menu** — the hamburger (`#js-hamburger`) toggles `.open` on `#js-mobile-nav`; Esc closes; closes above 920px
 - **Contact form** — validates inline (toggles `.invalid` on the `.field-box`), then POSTs JSON to `/api/contact`. **Meta Pixel `Lead` fires only on confirmed `res.ok`**. If the request fails (backend not yet built), falls back to a prefilled `mailto:` that does **not** fire `Lead`. **TODO:** build the `/api/contact` serverless function
 - **WhatsApp tracking** — every `a[href*="wa.me"]` / `a[href*="whatsapp.com"]` click fires `fbq('trackCustom', 'WhatsApp_Click')` site-wide
@@ -147,13 +157,32 @@ One orchestrated moment: the hero load (headline rises, the mark settles, a grad
 - **No emoji glyphs** — typographic marks and inline SVG only
 - **Perpetual rAF loops banned in main.js** — a permanent loop kept the page from ever going idle and hung browser automation. Pointer effects use one rAF per pointer event burst
 - **`server.open` is off in vite.config.js** — starting the dev server does not open a browser window
-- **Vercel `rewrites` removed** — uses `cleanUrls: true`
+- **Vercel `rewrites` removed** — uses `cleanUrls: true`; our server follows the same rules
 
-## Hosting — Next Steps
-- `vercel.json` configured with `cleanUrls: true` (so `/services` serves `services.html`)
-- Push repo to GitHub, connect at vercel.com, add custom domain in Vercel dashboard
-- **Before launch:** wire the contact form to a real backend (`/api/contact` — see TODO in main.js)
-- **Before launch:** add a raster `og:image` (1200×630) — pages currently use `twitter:card summary` with no image
+## Publishing
+The site is served by GitLeb's own server from a small container of static files. Nothing is built on the server and a push to GitHub publishes nothing there.
+
+```bash
+npm run publish:preview    # builds this folder, puts it on https://gitleb-site-preview.gitleb.dev (GitLeb login)
+npm run publish:live       # the version on the preview goes live, exactly the same files
+npm run publish:rollback   # the live site goes back to the version before
+npm run publish:status     # what is on the preview and what is live
+```
+
+1. Commit the change (a preview of uncommitted work is allowed, going live with it is refused).
+2. `npm run publish:preview`, open the link, check the page in white and black, on a phone too.
+3. `npm run publish:live`, only when the owner says so. It takes a second and there is no gap.
+
+- The scripts read the server's address from the git-ignored file `.publish` (one line, `SERVER=user@host`): this repository is public, so the address is not written here. The server side is described in `/srv/infra/apps/gitleb-site/README.md` on the server.
+- A build that contains the held project is refused unless `HELD_OK=1` is set, and that needs the owner's word (see "Portfolio").
+- **Addresses** work as they did on Vercel: `/services`, never `/services.html` or `/services/` (both redirect), and `gitleb.dev` redirects to `www.gitleb.dev`.
+- **Caching:** files in `/assets` have a fingerprint in their name and are kept for a year. Screenshots in `public/work` are kept for a day: give a replaced screenshot a new file name if it must show at once.
+- **Outside services:** every built page carries a content security policy (`contentSecurityPolicy()` in `vite.config.js`). Google Fonts and the Meta Pixel are allowed. Anything new must be added there or the browser blocks it.
+- **Vercel** is the fallback. Its project still publishes `main` to its own address, so merging into `main` is the owner's call.
+
+Still open:
+- Wire the contact form to a real backend (`/api/contact`, see TODO in main.js). Today it opens the visitor's own mail program
+- Add a raster `og:image` (1200×630): pages use `twitter:card summary` with no image
 - Footer social: Instagram is live (`instagram.com/gitlebanon`); add GitHub/LinkedIn when real
 
 ## Contact Info (live on site)

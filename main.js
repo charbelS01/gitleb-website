@@ -4,7 +4,8 @@
    GitLeb: shared site JS (loaded on every page)
 
    1. Environment gates
-   2. Core behaviors (nav, menu, form, tracking, services index)
+   2. Core behaviors (nav, menu, black/white switch, form, tracking,
+      services index)
    3. Hero (chart lines, pointer-reactive mark)
    4. Liquid glass (edge refraction, Chromium only)
 
@@ -51,6 +52,40 @@ if (hamburger && mobileNav) {
   // The menu button disappears above 920px; make sure the sheet goes with it.
   window.addEventListener('resize', () => { if (window.innerWidth > 920) setOpen(false); }, { passive: true });
 }
+
+/* ── 2b. Black / white switch ──
+   partials/head.html has already put data-theme on <html> from what this
+   device remembers. Here the switch changes it, stores it, and keeps other
+   open tabs and pages restored by the back button in step. */
+(function initTheme() {
+  const KEY = 'gitleb-theme';
+  const root = document.documentElement;
+  const btn = document.getElementById('js-theme');
+  const bar = document.querySelector('meta[name="theme-color"]');
+  if (!btn) return;
+
+  const apply = (theme) => {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    btn.setAttribute('aria-checked', String(theme === 'dark'));
+    if (bar) bar.content = theme === 'dark' ? '#07090E' : '#F1F4F9';
+  };
+  const stored = () => {
+    try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; }
+    catch (e) { return root.getAttribute('data-theme') || 'light'; }
+  };
+
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) { /* private mode: lasts for this page */ }
+    // One soft cross-fade of the whole page where the browser can do it.
+    if (document.startViewTransition && !REDUCED) document.startViewTransition(() => apply(next));
+    else apply(next);
+  });
+  window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) apply(stored()); });
+  window.addEventListener('pageshow', e => { if (e.persisted) apply(stored()); });
+  btn.setAttribute('aria-checked', String(root.getAttribute('data-theme') === 'dark'));
+})();
 
 /* ── 2c. WhatsApp clicks: fire Pixel custom event ──
    Targets any wa.me / whatsapp.com link site-wide via trackCustom,

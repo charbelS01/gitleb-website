@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "publish:preview": "bash scripts/publish.sh preview",
+    "publish:live": "bash scripts/publish.sh live",
+    "publish:rollback": "bash scripts/publish.sh rollback",
+    "publish:status": "bash scripts/publish.sh status"
   },
   "devDependencies": {
     "vite": "^5.4.0"

@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'path'
 import { readFileSync, rmSync, existsSync } from 'fs'
+import { createHash } from 'crypto'
 
 // Work that is finished but not public yet.
 //   true  = shown
@@ -62,9 +63,42 @@ function htmlPartials() {
   }
 }
 
+// Content security policy, written into every built page. It lives in the page and
+// not in the server's configuration because it lists the fingerprint of each inline
+// script (the Meta Pixel and the black/white snippet in partials/head.html): change
+// one of them and the next build updates the list by itself.
+// A new outside service (analytics, a video, a map) must be added here first,
+// otherwise the browser blocks it. Not used by `npm run dev`.
+function contentSecurityPolicy() {
+  return {
+    name: 'gitleb-csp',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
+          .map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)
+        const policy = [
+          "default-src 'self'",
+          `script-src 'self' ${inline.join(' ')} https://connect.facebook.net`,
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+          "font-src 'self' https://fonts.gstatic.com",
+          "img-src 'self' data: https://www.facebook.com https://connect.facebook.net",
+          "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
+          "frame-src https://www.facebook.com",
+          "form-action 'self' https://www.facebook.com",
+          "base-uri 'self'",
+          "object-src 'none'",
+        ].join('; ')
+        return html.replace(/(<meta charset="UTF-8">)/i, `$1\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`)
+      },
+    },
+  }
+}
+
 export default defineConfig({
   root: '.',
-  plugins: [htmlPartials()],
+  plugins: [htmlPartials(), contentSecurityPolicy()],
   build: {
     outDir: 'dist',
     rollupOptions: {
@@ -75,6 +109,7 @@ export default defineConfig({
         about:    resolve(__dirname, 'about.html'),
         process:  resolve(__dirname, 'process.html'),
         contact:  resolve(__dirname, 'contact.html'),
+        notfound: resolve(__dirname, '404.html'),
       },
     },
   },

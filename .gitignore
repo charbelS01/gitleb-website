@@ -30,3 +30,6 @@ yarn-error.log*
 # never commit it (this repository is public).
 partials/held/
 public/work/held/
+
+# The server address used by scripts/publish.sh (this repository is public)
+.publish
