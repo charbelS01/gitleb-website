@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gitleb.dev/sitemap.xml
+Sitemap: https://www.gitleb.dev/sitemap.xml

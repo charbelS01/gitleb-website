@@ -61,7 +61,7 @@ vite.config.js     # Multi-page entry config + partials plugin + content securit
 vercel.json        # Hosting config — cleanUrls: true
 ```
 
-**Important:** Do NOT add a `<style>` block or inline scripts back into individual pages — always edit the shared `styles.css` / `main.js`. (Exceptions: the Meta Pixel bootstrap and the few lines that settle white or black before the first paint live in `partials/head.html` by necessity.) Header, footer and head tags are edited once, in `partials/`. Each page keeps its own `<title>`, description, canonical and Open Graph tags above the `<!--@include head-->` line.
+**Important:** Do NOT add a `<style>` block or inline scripts back into individual pages — always edit the shared `styles.css` / `main.js`. (Exceptions: the Meta Pixel bootstrap and the few lines that settle white or black before the first paint live in `partials/head.html` by necessity.) Header, footer and head tags are edited once, in `partials/`. Each page keeps its own `<title>`, description, canonical and Open Graph tags above the `<!--@include head-->` line. Canonical, `og:url` and the sitemap always use the real address: `https://www.gitleb.dev/about`, with `www` and without `.html`.
 
 ## Design System (V5 — "Harbour Glass", December 2026 redesign)
 
