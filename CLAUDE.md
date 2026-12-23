@@ -160,7 +160,7 @@ One orchestrated moment: the hero load (headline rises, the mark settles, a grad
 - **Vercel `rewrites` removed** — uses `cleanUrls: true`; our server follows the same rules
 
 ## Publishing
-The site is served by GitLeb's own server from a small container of static files. Nothing is built on the server and a push to GitHub publishes nothing there.
+Since 23 December 2026 `www.gitleb.dev` and `gitleb.dev` are served by GitLeb's own server, from a small container of static files. Nothing is built on the server and a push to GitHub publishes nothing there.
 
 ```bash
 npm run publish:preview    # builds this folder, puts it on https://gitleb-site-preview.gitleb.dev (GitLeb login)
@@ -178,7 +178,7 @@ npm run publish:status     # what is on the preview and what is live
 - **Addresses** work as they did on Vercel: `/services`, never `/services.html` or `/services/` (both redirect), and `gitleb.dev` redirects to `www.gitleb.dev`.
 - **Caching:** files in `/assets` have a fingerprint in their name and are kept for a year. Screenshots in `public/work` are kept for a day: give a replaced screenshot a new file name if it must show at once.
 - **Outside services:** every built page carries a content security policy (`contentSecurityPolicy()` in `vite.config.js`). Google Fonts and the Meta Pixel are allowed. Anything new must be added there or the browser blocks it.
-- **Vercel** is the fallback. Its project still publishes `main` to its own address, so merging into `main` is the owner's call.
+- **Vercel** is only the fallback: no visitor reaches it any more, but its project still runs and still publishes `main` to its own address, so merging into `main` is the owner's call. The way back (two DNS records) is written in `dns-way-back.md` next to that README.
 
 Still open:
 - Wire the contact form to a real backend (`/api/contact`, see TODO in main.js). Today it opens the visitor's own mail program
